@@ -42,6 +42,8 @@ def main(argv: list[str] | None = None) -> int:
 
     steps = [
         _run_step("legal_graph_audit", [py, str(root / "analysis/graph/legal_graph_audit.py"), "--root", str(root), "--json"]),
+        _run_step("roadmap_audit", [py, str(root / "analysis/graph/roadmap_scheduler.py"), "--root", str(root), "--audit", "--json"]),
+        _run_step("roadmap_self_test", [py, str(root / "analysis/graph/roadmap_scheduler.py"), "--self-test", "--json"]),
         _run_step("hitl_audit", [py, str(root / "analysis/governance/hitl_audit.py"), "--root", str(root), "--json"]),
         _run_step("hitl_self_test", [py, str(root / "analysis/governance/hitl_audit.py"), "--self-test", "--json"]),
         _run_step("voting_power_self_test", [py, str(root / "analysis/game-theory/voting_power_and_quorum.py"), "--self-test", "--json"]),

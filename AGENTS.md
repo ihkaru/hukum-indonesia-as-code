@@ -5,8 +5,10 @@ Single source of truth for all AI agents and human maintainers. Keep this file p
 ## Verification Commands (Run First)
 
 ```bash
+python3 analysis/graph/roadmap_scheduler.py --next --json
 python3 scripts/repo_audit.py --json
 python3 analysis/graph/legal_graph_audit.py --json
+python3 analysis/graph/roadmap_scheduler.py --audit --self-test --json
 python3 analysis/governance/hitl_audit.py --self-test
 python3 analysis/game-theory/voting_power_and_quorum.py --self-test
 python3 analysis/game-theory/enforcement_deterrence.py --self-test
@@ -32,6 +34,8 @@ opa inspect -a rules/
 ## Three-Tier Boundaries
 
 ### Always
+- Follow the BFS-to-A* roadmap in `roadmap/README.md` (`roadmap/frontier.json` + sharded `roadmap/phases/<bucket>/`). Drain Layer 0 UUD 1945 BFS phases before opening A* statutory expansion.
+- Acquire the **full official source file from the internet** (`source_url`, `retrieved_at`, `sha256`, `byte_size`) for every corpus entry — see `docs/source-acquisition-policy.md`.
 - Cite provisions via stable AKN-inspired URIs (`/akn/id/...`), never brittle relative paths.
 - Tag every Rego package `# METADATA` (`scope: package`) with `custom.norm_type` in `{enforceable, delegated, interpretive}` and ISO-8601 `custom.effective_from`.
 - Make decision rules fail closed (`default <decision> := false`), validate input types/ranges, expose 3-valued status (`compliant` | `non_compliant` | `insufficient_evidence`), and use integer cross-multiplication with explicit `custom.rounding_policy`.
@@ -45,12 +49,15 @@ opa inspect -a rules/
 - Creating remote releases, pushing force updates, or deleting historical records.
 
 ### Never
+- Never write or paraphrase statutory provisions from LLM memory without the retrieved full official file (if unavailable, mark `acquisition_status: pending_raw_file` and keep dependent rules `draft`).
 - Never fabricate *Pasal*, Staatsblad numbers, *Putusan MK*, or treat unpassed amendments (e.g., Amandemen V discourse) as active law.
 - Never let `interpretive` norms emit `allow`, `deny`, or `blocking`/`fatal` violations (emit `review_flags` only).
 - Never self-approve your own PR/entry or weaken test assertions / `norm_type` just to pass checks.
 - Never edit historical `corpus/` expressions in place to fit code or opinions.
 
 ## Conditional References
+- Read `roadmap/README.md` before choosing, creating, or advancing any numbered phase.
+- Read `docs/source-acquisition-policy.md` before adding or extracting any legal corpus/ruling.
 - Read `docs/hitl-policy.md` before reviewing, approving, or promoting changes (Cognitive Forcing Functions, SoD, override-drift monitoring).
 - Read `proposals/README.md` and `proposals/templates/reform-rfc-template.md` before drafting a reform recommendation.
 - Read `audits/README.md` before recording an entry in `audits/hitl_decisions.jsonl`.

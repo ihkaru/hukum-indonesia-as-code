@@ -17,7 +17,7 @@ Aligned with meaningful human oversight principles (EU AI Act Art. 14(4) anti-au
 Merely showing AI explanations can *increase* blind reliance. Every HITL review uses mandatory cognitive friction (see `.github/PULL_REQUEST_TEMPLATE/hitl-legal-review.md`):
 
 1. **Provisional Judgment First:** Reviewer records their own reading of the official legal text *before* checking the AI-generated Rego or recommendation.
-2. **Active Source Verification:** Verify exact citation, Staatsblad/Gazette or `mkri.id` URL, `valid_from`/`valid_to`, and clause-by-clause coverage.
+2. **Active Source Verification:** Verify the retrieved **full official file** (`source_url`, `retrieved_at`, `sha256`, `byte_size` per `docs/source-acquisition-policy.md`), exact citation, `valid_from`/`valid_to`, and clause-by-clause coverage. Reject promotions referencing `acquisition_status: pending_raw_file`.
 3. **Boundary & Failure Check:** Inspect empty input (`{}`), wrong-type input, and even/odd `N` edge cases.
 4. **Reconciliation Note:** Whenever human judgment differs from AI output, record the explicit override rationale in `audits/hitl_decisions.jsonl`.
 

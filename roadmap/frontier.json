@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "strategy": "bfs_then_astar",
+  "score_formula": "S(n) = h_impact(n) - g_cost(n)",
+  "note": "Sharded buckets of 100 phases per folder support 10,000+ phases. A* expansion is gated behind BFS completion.",
+  "phases": [
+    {
+      "id": "0000",
+      "title": "Bootstrap 5-plane repo, HITL, AGENTS.md & CI",
+      "mode": "bfs",
+      "status": "done",
+      "phase_file": "roadmap/phases/0000-0099/0000-bootstrap-and-governance.md",
+      "depends_on": [],
+      "requires_full_source_file": false,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0001",
+      "title": "Akuisisi file utuh resmi UUD 1945 & konstitusi historis",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0001-raw-source-acquisition-uud1945.md",
+      "depends_on": [
+        "0000"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0002",
+      "title": "Pembukaan UUD NRI 1945 (Alinea I\u2013IV)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0002-pembukaan-uud1945.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0003",
+      "title": "Bab I \u2014 Bentuk dan Kedaulatan (Pasal 1)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0003-bab-01-bentuk-dan-kedaulatan.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0004",
+      "title": "Bab II \u2014 Majelis Permusyawaratan Rakyat (Pasal 2\u20133)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0004-bab-02-mpr.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0005",
+      "title": "Bab III \u2014 Kekuasaan Pemerintahan Negara (Pasal 4\u201316; catatan Bab IV dihapus)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0005-bab-03-kekuasaan-pemerintahan-negara.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0006",
+      "title": "Bab V \u2014 Kementerian Negara (Pasal 17)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0006-bab-05-kementerian-negara.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0007",
+      "title": "Bab VI \u2014 Pemerintahan Daerah (Pasal 18, 18A, 18B)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0007-bab-06-pemerintahan-daerah.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0008",
+      "title": "Bab VII \u2014 Dewan Perwakilan Rakyat (Pasal 19\u201322B)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0008-bab-07-dpr.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0009",
+      "title": "Bab VIIA \u2014 Dewan Perwakilan Daerah (Pasal 22C\u201322D)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0009-bab-07a-dpd.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0010",
+      "title": "Bab VIIB \u2014 Pemilihan Umum (Pasal 22E)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0010-bab-07b-pemilu.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0011",
+      "title": "Bab VIII \u2014 Hal Keuangan (Pasal 23\u201323D)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0011-bab-08-hal-keuangan.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0012",
+      "title": "Bab VIIIA \u2014 Badan Pemeriksa Keuangan (Pasal 23E\u201323G)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0012-bab-08a-bpk.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0013",
+      "title": "Bab IX \u2014 Kekuasaan Kehakiman (Pasal 24\u201325)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0013-bab-09-kekuasaan-kehakiman.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0014",
+      "title": "Bab IXA \u2014 Wilayah Negara (Pasal 25A)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0014-bab-09a-wilayah-negara.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0015",
+      "title": "Bab X \u2014 Warga Negara dan Penduduk (Pasal 26\u201328)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0015-bab-10-warga-negara-dan-penduduk.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0016",
+      "title": "Bab XA \u2014 Hak Asasi Manusia (Pasal 28A\u201328J)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0016-bab-10a-ham.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0017",
+      "title": "Bab XI \u2014 Agama (Pasal 29)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0017-bab-11-agama.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0018",
+      "title": "Bab XII \u2014 Pertahanan dan Keamanan Negara (Pasal 30)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0018-bab-12-pertahanan-dan-keamanan.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0019",
+      "title": "Bab XIII \u2014 Pendidikan dan Kebudayaan (Pasal 31\u201332)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0019-bab-13-pendidikan-dan-kebudayaan.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0020",
+      "title": "Bab XIV \u2014 Perekonomian Nasional dan Kesejahteraan Sosial (Pasal 33\u201334)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0020-bab-14-perekonomian-dan-kesejahteraan.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0021",
+      "title": "Bab XV \u2014 Bendera, Bahasa, Lambang Negara & Lagu Kebangsaan (Pasal 35\u201336C)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0021-bab-15-bendera-bahasa-lambang-lagu.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0022",
+      "title": "Bab XVI \u2014 Perubahan Undang-Undang Dasar (Pasal 37)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0022-bab-16-perubahan-uud.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0023",
+      "title": "Aturan Peralihan (Pasal I\u2013III) & Aturan Tambahan (Pasal I\u2013II)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0023-aturan-peralihan-dan-tambahan.md",
+      "depends_on": [
+        "0001"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0024",
+      "title": "Diff diakronis pra-1945 hingga Perubahan IV (1925\u20132002)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0000-0099/0024-historical-expressions-diff-1925-to-2002.md",
+      "depends_on": [
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010",
+        "0011",
+        "0012",
+        "0013",
+        "0014",
+        "0015",
+        "0016",
+        "0017",
+        "0018",
+        "0019",
+        "0020",
+        "0021",
+        "0022",
+        "0023"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0100",
+      "title": "Sambungkan parameters.yaml \u2192 rules/ \u2192 analysis/",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0100-0199/0100-parameters-to-analysis-pipeline.md",
+      "depends_on": [
+        "0024"
+      ],
+      "requires_full_source_file": false,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0101",
+      "title": "Pipeline akuisisi & verifikasi Putusan MK (mkri.id)",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0100-0199/0101-mk-registry-ingestion-pipeline.md",
+      "depends_on": [
+        "0024"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0102",
+      "title": "Kalibrasi heuristik A* & metrik kepastian hukum",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0100-0199/0102-astar-heuristic-calibrator-and-kpi.md",
+      "depends_on": [
+        "0100",
+        "0101"
+      ],
+      "requires_full_source_file": false,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0103",
+      "title": "Generator output last-mile Policy Brief dari proposals/",
+      "mode": "bfs",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0100-0199/0103-policy-brief-generator.md",
+      "depends_on": [
+        "0102"
+      ],
+      "requires_full_source_file": false,
+      "g_cost": 1.0
+    },
+    {
+      "id": "0200",
+      "title": "UU 12/2011 jo. UU 13/2022 \u2014 Pembentukan Peraturan Perundang-undangan",
+      "mode": "astar",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0200-0299/0200-uu-12-2011-jo-13-2022-pembentukan-pu.md",
+      "depends_on": [
+        "0103"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 3.0,
+      "heuristic": {
+        "ambiguity_density": 15,
+        "orphan_delegations": 20,
+        "mk_dispute_frequency": 15,
+        "deterrence_gap": 5,
+        "cross_law_conflict": 25,
+        "economic_population_reach": 15
+      }
+    },
+    {
+      "id": "0201",
+      "title": "UU 27/2022 \u2014 Pelindungan Data Pribadi (PDP)",
+      "mode": "astar",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0200-0299/0201-uu-27-2022-pdp.md",
+      "depends_on": [
+        "0103"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 4.0,
+      "heuristic": {
+        "ambiguity_density": 18,
+        "orphan_delegations": 18,
+        "mk_dispute_frequency": 10,
+        "deterrence_gap": 18,
+        "cross_law_conflict": 14,
+        "economic_population_reach": 20
+      }
+    },
+    {
+      "id": "0202",
+      "title": "UU MD3 & Tata Tertib MPR (prosedur legislasi & kuorum)",
+      "mode": "astar",
+      "status": "pending",
+      "phase_file": "roadmap/phases/0200-0299/0202-uu-md3-and-tatib-mpr.md",
+      "depends_on": [
+        "0103"
+      ],
+      "requires_full_source_file": true,
+      "g_cost": 4.0,
+      "heuristic": {
+        "ambiguity_density": 12,
+        "orphan_delegations": 8,
+        "mk_dispute_frequency": 12,
+        "deterrence_gap": 6,
+        "cross_law_conflict": 10,
+        "economic_population_reach": 10
+      }
+    }
+  ]
+}

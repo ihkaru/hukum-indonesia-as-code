@@ -40,6 +40,12 @@ opa test rules/
 opa inspect -a rules/
 ```
 
+## Roadmap & Akuisisi Sumber Utuh
+
+- **`roadmap/README.md` & `roadmap/frontier.json`**: Peta jalan **BFS → A\*** berskala ribuan fase (sharded 100 fase/folder). Fase awal (`0000–0024`) menyapu bersih UUD 1945 dari Pembukaan hingga Aturan Tambahan; ekspansi turunan (`0200+`) diprioritaskan oleh skorer A\*.
+- **`docs/source-acquisition-policy.md`**: Aturan wajib memperoleh **file utuh resmi dari internet** (`source_url`, `retrieved_at`, `sha256`, `byte_size`) untuk setiap korpus guna mencegah halusinasi.
+- Lihat fase berikutnya: `python3 analysis/graph/roadmap_scheduler.py --next --json`.
+
 ## Tata Kelola Agen & HITL
 
 - **`AGENTS.md`**: *Single source of truth* lintas-agen (batas **Always / Ask First / Never**, dirujuk oleh shim `GEMINI.md`).
