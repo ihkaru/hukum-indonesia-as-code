@@ -46,6 +46,38 @@ opa inspect -a rules/
 - **`docs/source-acquisition-policy.md`**: Aturan wajib memperoleh **file utuh resmi dari internet** (`source_url`, `retrieved_at`, `sha256`, `byte_size`) untuk setiap korpus guna mencegah halusinasi.
 - Lihat fase berikutnya: `python3 analysis/graph/roadmap_scheduler.py --next --json`.
 
+## Panduan Review Manusia (HITL UX — 3–5 Menit/Item)
+
+Mesin mengurus *mekanik* (`sha256`, siklus DAG, sintaks & test Rego, skema JSONL). **Mata manusia fokus pada substansi hukum & risiko** — maksimal 3–5 item per sesi agar terhindar dari *approval fatigue*:
+
+1. **Lihat antrean prioritas** (hanya item siap dengan PDF utuh terverifikasi):
+   ```bash
+   python3 scripts/hitl_review.py queue --limit 5
+   ```
+2. **Buka paket review terfokus** (PDF asli + teks ekstrak + `.rego` + `_test.rego`):
+   ```bash
+   python3 scripts/hitl_review.py show pasal37
+   ```
+3. **Baca PDF resmi dulu (*Provisional Judgment First*)** — rumuskan 1 baris pemahaman Anda *sebelum* membaca draf `.rego`. Bila solo-maintainer, beri jeda antar sesi *generate* AI dan sesi *review*.
+4. **Cek 3 pertanyaan saja:**
+   - Apakah teks ekstrak & klausul pengecualian (*"kecuali"*) cocok 100% dengan PDF resmi?
+   - Apakah `norm_type` (`enforceable` / `delegated` / `interpretive`) tidak mengunci frasa kabur menjadi boolean?
+   - Apakah batas ekstrem (`{}`, salah tipe, `even`/`odd` pada kuorum) sudah tertutup?
+5. **Catat keputusan tanpa edit JSONL manual** (uji dulu dengan `--dry-run`, lalu hapus `--dry-run`):
+   ```bash
+   python3 scripts/hitl_review.py record \
+     --uri "/akn/id/act/uud1945/1945-08-18/ind@2002-08-10#pasal_37" \
+     --plane rules --author ai-agent --reviewer ihkaru --action approve \
+     --provisional-judgment --source-verified \
+     --rationale "Teks Pasal 37 & batas genap/ganjil sesuai UUD45_SatuNaskah.pdf." --dry-run
+   ```
+
+### Batch Review Pertama yang Disarankan (Mulai Dari Sini)
+1. **PDF Sumber Utama:** [`UUD45_SatuNaskah.pdf`](corpus/id/uud1945/expressions/ind@2002-08-10/raw/UUD45_SatuNaskah.pdf) (28 hlm, resmi Sekjen MPR / JDIH BPK)
+2. **Rule 1 (`pasal07`):** [`pasal07.rego`](rules/id/uud1945/2002-08-10/pasal07/pasal07.rego) + [`pasal07_test.rego`](rules/id/uud1945/2002-08-10/pasal07/pasal07_test.rego)
+3. **Rule 2 (`pasal20`):** [`pasal20.rego`](rules/id/uud1945/2002-08-10/pasal20/pasal20.rego) + [`pasal20_test.rego`](rules/id/uud1945/2002-08-10/pasal20/pasal20_test.rego)
+4. **Rule 3 (`pasal37`) + RFC 0001:** [`pasal37.rego`](rules/id/uud1945/2002-08-10/pasal37/pasal37.rego) + [`0001-pasal37-odd-n-ambiguity.md`](proposals/0001-pasal37-odd-n-ambiguity.md)
+
 ## Tata Kelola Agen & HITL
 
 - **`AGENTS.md`**: *Single source of truth* lintas-agen (batas **Always / Ask First / Never**, dirujuk oleh shim `GEMINI.md`).
