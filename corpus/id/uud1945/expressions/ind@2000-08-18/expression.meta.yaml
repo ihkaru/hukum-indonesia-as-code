@@ -7,4 +7,13 @@ valid_to: "2001-11-09"
 recorded_at: "2026-12-28"
 status: historical_amended
 review_status: draft
+acquisition_status: verified_full_file
+retrieved_at: "2026-12-28"
+raw_files:
+  - raw_file: "raw/UUD45_perubahan2.pdf"
+    source_url: "https://peraturan.bpk.go.id/Download/92285/UUD45_perubahan2.pdf"
+    sha256: "e8f1669214348851b48a1efcc2daafce1a809bb0b312c8cba772459e0e02ab6f"
+    byte_size: 23271
+    mime_type: "application/pdf"
+    pages: 8
 focus: "Otonomi daerah, HAM (Pasal 28A-28J), Pasal 20(5) tenggat 30 hari, pertahanan-keamanan."

@@ -1,0 +1,17 @@
+frbr_level: expression
+uri: "/akn/id/act/uuds/1950-08-17/ind@1950-08-17"
+work_uri: "/akn/id/act/uuds/1950-08-17"
+citation: "UU Nomor 7 Tahun 1950 — Perubahan Konstitusi Sementara RIS menjadi UUDS RI"
+valid_from: "1950-08-17"
+valid_to: "1959-07-05"
+recorded_at: "2026-12-28"
+status: historical_repealed
+review_status: draft
+acquisition_status: verified_full_file
+retrieved_at: "2026-12-28"
+raw_files:
+  - raw_file: "raw/UU_Nomor_7_Tahun_1950.pdf"
+    source_url: "https://peraturan.bpk.go.id/Download/27229/UU%20Nomor%207%20Tahun%201950.pdf"
+    sha256: "307bf7849fc7dcc0ca712edc63b8c27f1e4608f5e24acaa1ea97af0a38cc7e39"
+    byte_size: 156316
+    mime_type: "application/pdf"

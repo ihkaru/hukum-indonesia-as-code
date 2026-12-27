@@ -7,4 +7,13 @@ valid_to: "2000-08-18"
 recorded_at: "2026-12-28"
 status: historical_amended
 review_status: draft
+acquisition_status: verified_full_file
+retrieved_at: "2026-12-28"
+raw_files:
+  - raw_file: "raw/UUD45_perubahan1.pdf"
+    source_url: "https://peraturan.bpk.go.id/Download/92284/UUD45_perubahan1.pdf"
+    sha256: "7d8f3110f8d234b755678986e3584f7c1c1d8e010fe1b1ba21fc17a8d98e23b2"
+    byte_size: 15922
+    mime_type: "application/pdf"
+    pages: 3
 focus: "Pergeseran legislasi ke DPR & pembatasan masa jabatan Presiden/Wapres (Pasal 7)."

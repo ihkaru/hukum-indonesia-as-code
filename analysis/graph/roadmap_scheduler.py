@@ -132,63 +132,61 @@ def select_next(data: dict[str, Any]) -> dict[str, Any]:
     if not ready:
         return {"next_phase": None, "reason": "No ready phases (all done or blocked)."}
 
-    # Prefer already in_progress within BFS first, then pending BFS in ID order.
+    # Ancestor-scoped gating (no global head-of-line blocking on unrelated BFS branches):
+    # A phase is eligible whenever all of its own `depends_on` prerequisites are `done`.
+    # Among ready phases, prefer in_progress -> ready BFS -> highest-scoring A*.
     bfs_ready = sorted(
         (p for p in ready if p.get("mode") == "bfs"),
         key=lambda p: (0 if p.get("status") == "in_progress" else 1, str(p["id"])),
     )
-    if bfs_ready:
-        chosen = bfs_ready[0]
-        return {
-            "mode_selected": "bfs",
-            "next_phase": chosen["id"],
-            "title": chosen["title"],
-            "phase_file": chosen["phase_file"],
-            "requires_full_source_file": chosen.get("requires_full_source_file", False),
-            "ready_bfs_count": len(bfs_ready),
-        }
-
-    # Gate: do not enter A* expansion if any BFS phase in the graph is still unfinished.
-    unfinished_bfs = [p["id"] for p in phases if p.get("mode") == "bfs" and p.get("status") != "done"]
-    if unfinished_bfs:
-        return {
-            "next_phase": None,
-            "reason": f"A* gated by unfinished BFS phase(s): {unfinished_bfs[:5]}",
-        }
-
     astar_ready = sorted(
         (p for p in ready if p.get("mode") == "astar"),
         key=lambda p: (-_astar_score(p)[0], str(p["id"])),
     )
-    chosen = astar_ready[0]
-    score, h_val, g_val = _astar_score(chosen)
+
+    if astar_ready and not bfs_ready:
+        chosen = astar_ready[0]
+        score, h_val, g_val = _astar_score(chosen)
+        return {
+            "mode_selected": "astar",
+            "gating": "ancestor_scoped",
+            "next_phase": chosen["id"],
+            "title": chosen["title"],
+            "phase_file": chosen["phase_file"],
+            "priority_score_S": score,
+            "h_impact": h_val,
+            "g_cost": g_val,
+            "requires_full_source_file": chosen.get("requires_full_source_file", False),
+            "ready_astar_count": len(astar_ready),
+        }
+
+    chosen = bfs_ready[0]
     return {
-        "mode_selected": "astar",
+        "mode_selected": "bfs",
+        "gating": "ancestor_scoped",
         "next_phase": chosen["id"],
         "title": chosen["title"],
         "phase_file": chosen["phase_file"],
-        "priority_score_S": score,
-        "h_impact": h_val,
-        "g_cost": g_val,
         "requires_full_source_file": chosen.get("requires_full_source_file", False),
+        "ready_bfs_count": len(bfs_ready),
         "ready_astar_count": len(astar_ready),
     }
 
 
 def _run_self_test() -> int:
-    # 1. BFS drains before A* even if A* has huge heuristic score.
+    # 1. Ancestor-scoped gating: ready A* branch is NOT blocked by unrelated unfinished BFS branch
+    #    once its own prerequisites are done.
     sample = {
         "phases": [
             {"id": "0001", "title": "BFS root", "mode": "bfs", "status": "done", "phase_file": "a.md", "depends_on": []},
-            {"id": "0002", "title": "BFS next", "mode": "bfs", "status": "pending", "phase_file": "b.md", "depends_on": ["0001"]},
+            {"id": "0024", "title": "Unrelated colonial OCR", "mode": "bfs", "status": "blocked", "phase_file": "b.md", "depends_on": ["0001"]},
             {"id": "0200", "title": "A* low", "mode": "astar", "status": "pending", "phase_file": "c.md", "depends_on": ["0001"], "g_cost": 5, "heuristic": {"impact": 20}},
             {"id": "0201", "title": "A* high", "mode": "astar", "status": "pending", "phase_file": "d.md", "depends_on": ["0001"], "g_cost": 2, "heuristic": {"impact": 50}},
+            {"id": "0202", "title": "A* gated by 0024", "mode": "astar", "status": "pending", "phase_file": "e.md", "depends_on": ["0024"], "g_cost": 1, "heuristic": {"impact": 99}},
         ]
     }
-    assert select_next(sample)["next_phase"] == "0002"
-    # Once BFS finishes, A* selects 0201 (50-2=48 > 20-5=15).
-    sample["phases"][1]["status"] = "done"
     nxt = select_next(sample)
+    # 0024 is blocked (not ready), 0202 is gated by 0024, so A* picks 0201 (48 > 15)!
     assert nxt["mode_selected"] == "astar" and nxt["next_phase"] == "0201" and nxt["priority_score_S"] == 48.0
 
     # 2. Cycle detection & broken file link.

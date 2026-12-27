@@ -6,6 +6,8 @@ valid_to: "1945-08-18"
 recorded_at: "2026-12-28"
 status: superseded
 review_status: draft
+acquisition_status: pending_raw_file
+raw_files: []
 key_provisions:
   - id: "pasal_131"
     summary: "Politik hukum pluralisme perdata/pidana dan unifikasi di Hindia Belanda."

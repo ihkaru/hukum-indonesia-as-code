@@ -7,5 +7,20 @@ valid_to: "1949-12-27"
 recorded_at: "2026-12-28"
 status: historical_superseded
 review_status: draft
+acquisition_status: verified_full_file
+retrieved_at: "2026-12-28"
+raw_files:
+  - raw_file: "raw/UUD45.pdf"
+    source_url: "https://peraturan.bpk.go.id/Download/92283/UUD45.pdf"
+    sha256: "c59c0fee8ceff7e5a983c06ce55efca03d6b341ff54c3d0612ae87bf3cedd519"
+    byte_size: 30515
+    mime_type: "application/pdf"
+    pages: 9
+  - raw_file: "raw/uud1945-asli-mkri.pdf"
+    source_url: "https://www.mkri.id/public/content/infoumum/regulation/pdf/UUD45%20ASLI.pdf"
+    sha256: "1d6543303b4134daa74c0d91dc8bb1f7b4cc5ab95bf309f41bddfdd07e67e7a4"
+    byte_size: 88588
+    mime_type: "application/pdf"
+    pages: 18
 key_notes:
   - "Aturan Peralihan Pasal II menjadi jembatan keberlanjutan hukum kolonial (mencegah rechtsvacuum)."

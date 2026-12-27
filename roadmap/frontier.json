@@ -18,7 +18,7 @@
       "id": "0001",
       "title": "Akuisisi file utuh resmi UUD 1945 & konstitusi historis",
       "mode": "bfs",
-      "status": "pending",
+      "status": "done",
       "phase_file": "roadmap/phases/0000-0099/0001-raw-source-acquisition-uud1945.md",
       "depends_on": [
         "0000"
@@ -330,7 +330,7 @@
       "status": "pending",
       "phase_file": "roadmap/phases/0100-0199/0100-parameters-to-analysis-pipeline.md",
       "depends_on": [
-        "0024"
+        "0001"
       ],
       "requires_full_source_file": false,
       "g_cost": 1.0
@@ -342,7 +342,7 @@
       "status": "pending",
       "phase_file": "roadmap/phases/0100-0199/0101-mk-registry-ingestion-pipeline.md",
       "depends_on": [
-        "0024"
+        "0001"
       ],
       "requires_full_source_file": true,
       "g_cost": 1.0
@@ -379,6 +379,8 @@
       "status": "pending",
       "phase_file": "roadmap/phases/0200-0299/0200-uu-12-2011-jo-13-2022-pembentukan-pu.md",
       "depends_on": [
+        "0003",
+        "0008",
         "0103"
       ],
       "requires_full_source_file": true,
@@ -399,6 +401,7 @@
       "status": "pending",
       "phase_file": "roadmap/phases/0200-0299/0201-uu-27-2022-pdp.md",
       "depends_on": [
+        "0016",
         "0103"
       ],
       "requires_full_source_file": true,
@@ -419,6 +422,9 @@
       "status": "pending",
       "phase_file": "roadmap/phases/0200-0299/0202-uu-md3-and-tatib-mpr.md",
       "depends_on": [
+        "0004",
+        "0008",
+        "0022",
         "0103"
       ],
       "requires_full_source_file": true,
@@ -432,5 +438,6 @@
         "economic_population_reach": 10
       }
     }
-  ]
+  ],
+  "gating": "ancestor_scoped"
 }

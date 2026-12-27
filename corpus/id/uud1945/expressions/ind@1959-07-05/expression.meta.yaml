@@ -7,3 +7,5 @@ valid_to: "1999-10-19"
 recorded_at: "2026-12-28"
 status: historical_amended
 review_status: draft
+acquisition_status: pending_raw_file
+raw_files: []

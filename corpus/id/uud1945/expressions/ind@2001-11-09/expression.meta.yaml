@@ -7,4 +7,13 @@ valid_to: "2002-08-10"
 recorded_at: "2026-12-28"
 status: historical_amended
 review_status: draft
+acquisition_status: verified_full_file
+retrieved_at: "2026-12-28"
+raw_files:
+  - raw_file: "raw/UUD45_perubahan3.pdf"
+    source_url: "https://peraturan.bpk.go.id/Download/92286/UUD45_perubahan3.pdf"
+    sha256: "11f12075a6c51610d4ea94361ec315079b9f8f583731e4d84d47556bbfe960e6"
+    byte_size: 26214
+    mime_type: "application/pdf"
+    pages: 9
 focus: "Negara hukum, DPD, MK, KY, pemilihan Presiden langsung, mekanisme pemakzulan (Pasal 7B)."
