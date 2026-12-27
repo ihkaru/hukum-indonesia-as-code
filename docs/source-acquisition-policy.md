@@ -30,7 +30,12 @@ Untuk setiap Expression di `corpus/id/<work>/expressions/<lang>@<valid_from>/`:
   mime_type: "application/pdf"
   ```
 
-## 3. Protokol Bila File Utuh Belum Tersedia
+## 3. Batas Penyimpanan Biner (Skala Ribuan Fase)
+
+- PDF resmi berukuran **<= 2 MB** (seperti UUD 1945 dan perubahan I–IV) boleh disimpan langsung di `raw/` dalam Git.
+- PDF resmi berukuran **> 2 MB** atau gelombang korpus skala besar (`0200+`) sebaiknya disimpan di **Git LFS / object storage (S3)**, sementara `expression.meta.yaml` tetap menyimpan `source_url`, `retrieved_at`, `sha256`, `byte_size`, dan `storage_backend` di Git agar clone & CI tetap ringan.
+
+## 4. Protokol Bila File Utuh Belum Tersedia
 
 - Set `acquisition_status: "pending_raw_file"`.
 - **Dilarang** mengisi teks pasal penuh dari memori model.

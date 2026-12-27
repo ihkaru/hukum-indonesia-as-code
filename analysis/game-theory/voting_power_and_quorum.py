@@ -12,7 +12,10 @@ import itertools
 import json
 import math
 from fractions import Fraction
+from pathlib import Path
 from typing import Any
+
+import yaml
 
 
 def pasal37_thresholds(total_members: int) -> dict[str, Any]:
@@ -119,17 +122,26 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"self_test": "pass"}) if args.json else "self-test: PASS")
         return rc
 
-    # Illustrative stylized blocs (NOT empirical party seats — structural example only).
-    stylized_blocs = {"DPR_Bloc_A": 300, "DPR_Bloc_B": 180, "DPR_Bloc_C": 100, "DPD_All": 152}
-    q_2024 = pasal37_thresholds(732)["ayat4_ceil_half_plus_one"]
+    # Read MPR seat totals directly from rules/.../pasal37/parameters.yaml (zero hardcoded constants).
+    repo = Path(__file__).resolve().parents[2]
+    params_path = repo / "rules/id/uud1945/2002-08-10/pasal37/parameters.yaml"
+    params = yaml.safe_load(params_path.read_text(encoding="utf-8"))
+    seat_totals = [int(item["total"]) for item in params.get("mpr_seat_history", [])]
+    latest_total = seat_totals[-1] if seat_totals else 732
+    latest_dpd = int(params["mpr_seat_history"][-1]["dpd"]) if params.get("mpr_seat_history") else 152
+
+    # Illustrative stylized blocs summing to latest_total (NOT empirical party seats).
+    stylized_blocs = {"DPR_Bloc_A": 300, "DPR_Bloc_B": 180, "DPR_Bloc_C": latest_total - latest_dpd - 480, "DPD_All": latest_dpd}
+    q_latest = pasal37_thresholds(latest_total)["ayat4_ceil_half_plus_one"]
     payload = {
-        "mpr_quorum_audit": [pasal37_thresholds(711), pasal37_thresholds(732)],
+        "parameters_source": str(params_path.relative_to(repo)),
+        "mpr_quorum_audit": [pasal37_thresholds(t) for t in seat_totals],
         "stylized_game_example": {
             "note": "Stylized seat blocs for structural sensitivity illustration only (not actual party counts).",
             "weights": stylized_blocs,
-            "quota": q_2024,
-            "shapley_shubik": shapley_shubik(stylized_blocs, q_2024),
-            "banzhaf": banzhaf(stylized_blocs, q_2024),
+            "quota": q_latest,
+            "shapley_shubik": shapley_shubik(stylized_blocs, q_latest),
+            "banzhaf": banzhaf(stylized_blocs, q_latest),
         },
     }
     print(json.dumps(payload, indent=2) if args.json else payload)
