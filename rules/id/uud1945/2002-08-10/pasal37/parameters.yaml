@@ -1,0 +1,13 @@
+source_uri: "/akn/id/act/uud1945/1945-08-18/ind@2002-08-10#pasal_37"
+rounding_policy: "ceil_half_plus_one"
+mpr_seat_history:
+  - period: "2019-2024"
+    dpr: 575
+    dpd: 136
+    total: 711
+    parity: "odd"
+  - period: "2024-2029"
+    dpr: 580
+    dpd: 152
+    total: 732
+    parity: "even"

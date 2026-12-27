@@ -1,0 +1,29 @@
+name: Legal Governance Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Run repository audit gauntlet
+        run: python3 scripts/repo_audit.py --json
+      - name: Install OPA and verify Rego rules
+        run: |
+          curl -fsSL -o /usr/local/bin/opa https://openpolicyagent.org/downloads/latest/opa_linux_amd64_static
+          chmod +x /usr/local/bin/opa
+          opa check --strict rules/
+          opa test -v rules/
+          opa inspect -a rules/ > /dev/null

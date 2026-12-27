@@ -1,0 +1,132 @@
+schema_version: "1.0"
+jurisdiction: id
+recorded_at: "2026-12-28"
+notes: >-
+  Diachronic constitutional timeline of Indonesia from colonial legal base to
+  UUD NRI 1945 (Perubahan Keempat, 2002). Tracks valid_time separately from Git
+  transaction_time. Unpassed Amandemen V proposals are excluded from active eras.
+
+nodes:
+  - uri: "/akn/id/colonial/indische-staatsregeling/1925"
+    title: "Indische Staatsregeling (Wet op de Staatsinrichting van Nederlands-Indië)"
+    citation: "Staatsblad 1925 No. 415 jo. No. 447 (menggantikan RR 1854)"
+    kind: "colonial_constitutional_act"
+    valid_from: "1926-01-01"
+    valid_to: "1945-08-18"
+    status: "superseded"
+    edges:
+      - relation: "continues_via"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@1945-08-18#aturan_peralihan__pasal_2"
+        note: "Peraturan kolonial (mis. BW, KUHP) terus berlaku transisional untuk mencegah rechtsvacuum."
+
+  - uri: "/akn/id/hist/bpupki-piagam-jakarta/1945"
+    title: "Sidang BPUPKI & Piagam Jakarta (Dokumen Perumusan Historis)"
+    citation: "BPUPKI 29 Mei–1 Jun 1945; Piagam Jakarta 22 Jun 1945"
+    kind: "pre_constitutional_draft"
+    valid_from: "1945-05-29"
+    valid_to: "1945-08-18"
+    status: "historical_non_binding"
+    edges:
+      - relation: "informs"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@1945-08-18"
+        note: "Sumber historis Pembukaan UUD 1945 setelah penyesuaian rumusan 18 Agustus 1945."
+
+  - uri: "/akn/id/act/uud1945/1945-08-18/ind@1945-08-18"
+    title: "UUD 1945 (Naskah Asli — Pengesahan PPKI)"
+    citation: "Sidang PPKI 18 Agustus 1945"
+    kind: "constitution_expression"
+    valid_from: "1945-08-18"
+    valid_to: "1949-12-27"
+    status: "historical_superseded"
+    edges:
+      - relation: "succeeded_by"
+        target: "/akn/id/act/konstitusi-ris/1949-12-27/ind@1949-12-27"
+        note: "Pada tataran nasional digantikan Konstitusi RIS; UUD 1945 tetap berlaku di negara bagian RI (Yogyakarta)."
+
+  - uri: "/akn/id/act/konstitusi-ris/1949-12-27/ind@1949-12-27"
+    title: "Konstitusi Republik Indonesia Serikat (RIS) 1949"
+    citation: "Hasil KMB Den Haag — Berlaku 27 Desember 1949"
+    kind: "constitution_expression"
+    valid_from: "1949-12-27"
+    valid_to: "1950-08-17"
+    status: "historical_superseded"
+    edges:
+      - relation: "succeeded_by"
+        target: "/akn/id/act/uuds/1950-08-17/ind@1950-08-17"
+        note: "Bentuk federal kembali ke negara kesatuan melalui UUDS 1950."
+
+  - uri: "/akn/id/act/uuds/1950-08-17/ind@1950-08-17"
+    title: "Undang-Undang Dasar Sementara (UUDS) 1950"
+    citation: "UUDS 1950 — Berlaku 17 Agustus 1950"
+    kind: "constitution_expression"
+    valid_from: "1950-08-17"
+    valid_to: "1959-07-05"
+    status: "historical_repealed"
+    edges:
+      - relation: "repealed_by"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@1959-07-05"
+        note: "Dicabut melalui Dekrit Presiden 5 Juli 1959."
+
+  - uri: "/akn/id/act/uud1945/1945-08-18/ind@1959-07-05"
+    title: "UUD 1945 (Berlaku Kembali — Dekrit Presiden 5 Juli 1959)"
+    citation: "Dekrit Presiden 5 Juli 1959"
+    kind: "constitution_expression"
+    valid_from: "1959-07-05"
+    valid_to: "1999-10-19"
+    status: "historical_amended"
+    edges:
+      - relation: "reinstates"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@1945-08-18"
+      - relation: "amended_by"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@1999-10-19"
+
+  - uri: "/akn/id/act/uud1945/1945-08-18/ind@1999-10-19"
+    title: "UUD NRI 1945 — Perubahan Pertama"
+    citation: "Sidang Umum MPR 1999 — Disahkan 19 Oktober 1999"
+    kind: "constitution_expression"
+    valid_from: "1999-10-19"
+    valid_to: "2000-08-18"
+    status: "historical_amended"
+    edges:
+      - relation: "amended_by"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@2000-08-18"
+
+  - uri: "/akn/id/act/uud1945/1945-08-18/ind@2000-08-18"
+    title: "UUD NRI 1945 — Perubahan Kedua"
+    citation: "Sidang Tahunan MPR 2000 — Disahkan 18 Agustus 2000"
+    kind: "constitution_expression"
+    valid_from: "2000-08-18"
+    valid_to: "2001-11-09"
+    status: "historical_amended"
+    edges:
+      - relation: "amended_by"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@2001-11-09"
+
+  - uri: "/akn/id/act/uud1945/1945-08-18/ind@2001-11-09"
+    title: "UUD NRI 1945 — Perubahan Ketiga"
+    citation: "Sidang Tahunan MPR 2001 — Disahkan 9 November 2001"
+    kind: "constitution_expression"
+    valid_from: "2001-11-09"
+    valid_to: "2002-08-10"
+    status: "historical_amended"
+    edges:
+      - relation: "amended_by"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@2002-08-10"
+
+  - uri: "/akn/id/act/uud1945/1945-08-18/ind@2002-08-10"
+    title: "UUD NRI 1945 — Perubahan Keempat (Revisi Terakhir yang Sah)"
+    citation: "Sidang Tahunan MPR 2002 — Disahkan 10 Agustus 2002"
+    kind: "constitution_expression"
+    valid_from: "2002-08-10"
+    valid_to: null
+    status: "active"
+    edges:
+      - relation: "continues_via"
+        target: "/akn/id/act/uud1945/1945-08-18/ind@2002-08-10#aturan_peralihan__pasal_1"
+        note: "Peraturan perundang-undangan yang ada tetap berlaku selama belum diadakan yang baru."
+      - relation: "delegates_to"
+        target: "/akn/id/act/uu/12-2011"
+        note: "Hierarki pembentukan peraturan perundang-undangan (UU 12/2011 jo. UU 13/2022)."
+      - relation: "delegates_to"
+        target: "/akn/id/act/uu/27-2022"
+        note: "Turunan perlindungan data pribadi (Pasal 28G ayat 1 & 28F UUD 1945)."

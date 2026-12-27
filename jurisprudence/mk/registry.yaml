@@ -1,0 +1,15 @@
+schema_version: "1.0"
+court: "Mahkamah Konstitusi Republik Indonesia (MKRI)"
+note: >-
+  Daftar terverifikasi saja. Jangan menambahkan nomor Putusan MK dari ingatan
+  LLM tanpa verifikasi langsung dari mkri.id. Setiap entri wajib menunjuk
+  target_uri (AKN URI di corpus/) dan status verifikasi.
+rulings: []
+# Contoh skema entri terverifikasi:
+# - case_no: "XX/PUU-XX/YYYY"
+#   decided_at: "YYYY-MM-DD"
+#   target_uri: "/akn/id/act/..."
+#   holding_type: "constitutional | conditionally_constitutional | conditionally_unconstitutional | unconstitutional"
+#   summary: "..."
+#   source_url: "https://www.mkri.id/..."
+#   review_status: "verified"

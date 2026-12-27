@@ -1,0 +1,21 @@
+frbr_level: expression
+uri: "/akn/id/act/uud1945/1945-08-18/ind@2002-08-10"
+work_uri: "/akn/id/act/uud1945/1945-08-18"
+language: ind
+amendment_stage: "Perubahan Keempat (revisi terakhir yang sah)"
+citation: "Sidang Tahunan MPR 2002 — Disahkan 10 Agustus 2002"
+valid_from: "2002-08-10"
+valid_to: null
+recorded_at: "2026-12-28"
+status: active
+review_status: draft
+mk_rulings_ref: "/jurisprudence/mk/registry.yaml"
+source_urls:
+  - "https://www.dpr.go.id/"
+  - "https://www.mpr.go.id/"
+manifestations:
+  - "manifestations/pasal-07-presiden.md"
+  - "manifestations/pasal-20-legislasi.md"
+  - "manifestations/pasal-31-pendidikan.md"
+  - "manifestations/pasal-37-perubahan-uud.md"
+  - "manifestations/aturan-peralihan-dan-tambahan.md"

@@ -1,0 +1,13 @@
+frbr_level: work
+uri: "/akn/id/act/uud1945/1945-08-18"
+title: "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945"
+enacted_date: "1945-08-18"
+latest_active_expression: "/akn/id/act/uud1945/1945-08-18/ind@2002-08-10"
+unpassed_amendment_note: "Wacana Amandemen Kelima belum disahkan hingga Desember 2026; dilarang disimpan sebagai active."
+expressions:
+  - "ind@1945-08-18"
+  - "ind@1959-07-05"
+  - "ind@1999-10-19"
+  - "ind@2000-08-18"
+  - "ind@2001-11-09"
+  - "ind@2002-08-10"

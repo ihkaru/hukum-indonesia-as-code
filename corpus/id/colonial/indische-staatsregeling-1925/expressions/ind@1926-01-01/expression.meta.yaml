@@ -1,0 +1,13 @@
+frbr_level: expression
+uri: "/akn/id/colonial/indische-staatsregeling/1925/ind@1926-01-01"
+work_uri: "/akn/id/colonial/indische-staatsregeling/1925"
+valid_from: "1926-01-01"
+valid_to: "1945-08-18"
+recorded_at: "2026-12-28"
+status: superseded
+review_status: draft
+key_provisions:
+  - id: "pasal_131"
+    summary: "Politik hukum pluralisme perdata/pidana dan unifikasi di Hindia Belanda."
+  - id: "pasal_163"
+    summary: "Penggolongan penduduk menjadi Eropa, Timur Asing, dan Bumiputera."

@@ -1,0 +1,12 @@
+# Risk-tiered ownership routing (requires GitHub branch ruleset + Code Owner Review enabled)
+* @ihkaru
+
+# Strict HITL planes (official sources, jurisprudence, governance & test invariants)
+/corpus/ @ihkaru
+/jurisprudence/ @ihkaru
+/rules/ @ihkaru
+/AGENTS.md @ihkaru
+/GEMINI.md @ihkaru
+/.github/ @ihkaru
+/scripts/ @ihkaru
+/analysis/governance/ @ihkaru
