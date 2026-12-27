@@ -72,11 +72,9 @@ Mesin mengurus *mekanik* (`sha256`, siklus DAG, sintaks & test Rego, skema JSONL
      --rationale "Teks Pasal 37 & batas genap/ganjil sesuai UUD45_SatuNaskah.pdf." --dry-run
    ```
 
-### Batch Review Pertama yang Disarankan (Mulai Dari Sini)
-1. **PDF Sumber Utama:** [`UUD45_SatuNaskah.pdf`](corpus/id/uud1945/expressions/ind@2002-08-10/raw/UUD45_SatuNaskah.pdf) (28 hlm, resmi Sekjen MPR / JDIH BPK)
-2. **Rule 1 (`pasal07`):** [`pasal07.rego`](rules/id/uud1945/2002-08-10/pasal07/pasal07.rego) + [`pasal07_test.rego`](rules/id/uud1945/2002-08-10/pasal07/pasal07_test.rego)
-3. **Rule 2 (`pasal20`):** [`pasal20.rego`](rules/id/uud1945/2002-08-10/pasal20/pasal20.rego) + [`pasal20_test.rego`](rules/id/uud1945/2002-08-10/pasal20/pasal20_test.rego)
-4. **Rule 3 (`pasal37`) + RFC 0001:** [`pasal37.rego`](rules/id/uud1945/2002-08-10/pasal37/pasal37.rego) + [`0001-pasal37-odd-n-ambiguity.md`](proposals/0001-pasal37-odd-n-ambiguity.md)
+### Batch Review Pertama yang Disarankan (Review di GitHub)
+Buka tabel review lengkap dengan tautan langsung ke PDF resmi, teks ekstrak, kode Rego, dan unit test:
+- **[`reviews/0001-uud1945-core-rules-batch.md`](reviews/0001-uud1945-core-rules-batch.md)** — **9 rule inti UUD NRI 1945** (`Pasal 7`, `7B`, `20(5)`, `22E`, `24C`, `28J`, `31(4)`, `33`, `37`) + [RFC 0001](proposals/0001-pasal37-odd-n-ambiguity.md).
 
 ## Tata Kelola Agen & HITL
 

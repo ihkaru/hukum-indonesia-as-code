@@ -34,6 +34,8 @@ opa inspect -a rules/
 ## Three-Tier Boundaries
 
 ### Always
+- Spend the majority of effort mapping `corpus/` → executable Rego code, tests, and quantitative analysis (not meta-documents).
+- Always **push completed work to GitHub (`origin`) before requesting human review**, because the human reviewer reviews on GitHub.
 - Follow the BFS-to-A* roadmap in `roadmap/README.md` (`roadmap/frontier.json` + sharded `roadmap/phases/<bucket>/`). Drain Layer 0 UUD 1945 BFS phases before opening A* statutory expansion.
 - Acquire the **full official source file from the internet** (`source_url`, `retrieved_at`, `sha256`, `byte_size`) for every corpus entry — see `docs/source-acquisition-policy.md`.
 - Cite provisions via stable AKN-inspired URIs (`/akn/id/...`), never brittle relative paths.
